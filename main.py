@@ -236,8 +236,11 @@ def main(argv):
     if "--self-test" in argv:
         return 0 if self_test() else 1
 
-    input_dir = "/input"
-    output_dir = "/output"
+    # The harness mounts the batch at /input and collects /output; under
+    # the kit's process driver those mounts are stand-ins named by
+    # MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR (same as the null entry).
+    input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     if os.path.isdir(input_dir):
         names = sorted(f for f in os.listdir(input_dir) if f.endswith(".in"))
         os.makedirs(output_dir, exist_ok=True)
